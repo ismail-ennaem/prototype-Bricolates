@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRICOLATES — Espace Professionnel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0a6cda;--secondary:#00c4f9;--accent:#F4A261;--dark:#0a2d5e;--success:#10b981;--warning:#f59e0b;--danger:#ef4444;--text:#1a2744;--text-light:#64748b;--bg:#f0f6ff;--white:#fff;--border:#d1e3fa;--shadow:0 4px 24px rgba(10,108,218,.12);--shadow-lg:0 12px 40px rgba(10,108,218,.2);--r:16px;--rs:10px;--tr:all .3s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text)}
+/* NAV */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,45,94,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-inner{max-width:1300px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:38px;height:38px;border-radius:8px;object-fit:contain}
+.nav-logo-t{font-weight:800;font-size:18px;color:white}
+.nav-logo-s{font-size:11px;color:var(--secondary);font-weight:600}
+.nav-tabs{display:flex;gap:4px}
+.ntab{padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);cursor:pointer;transition:var(--tr);border:none;background:transparent;font-family:'Poppins',sans-serif}
+.ntab.active,.ntab:hover{background:rgba(255,255,255,.1);color:white}
+.nav-right{display:flex;align-items:center;gap:12px}
+.status-tog{display:flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(255,255,255,.1);border-radius:20px;cursor:pointer;border:none;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.status-tog:hover{background:rgba(255,255,255,.16)}
+.sdot{width:10px;height:10px;border-radius:50%;background:#10b981;animation:pulse 1.5s infinite}
+.sdot.off{background:#ef4444;animation:none}
+.stxt{color:white;font-size:13px;font-weight:600}
+.btn-client{background:linear-gradient(135deg,var(--accent),#e08a3a);color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-client:hover{transform:translateY(-2px)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+/* PRO HEADER */
+.pro-hdr{margin-top:68px;background:linear-gradient(135deg,#0a2d5e,#0a6cda);padding:28px 24px}
+.pro-hdr-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.pro-profile{display:flex;align-items:center;gap:18px}
+.pro-av-big{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--secondary),#fff);display:flex;align-items:center;justify-content:center;font-size:32px;border:3px solid rgba(255,255,255,.3);position:relative;flex-shrink:0}
+.pro-verified{position:absolute;bottom:0;right:0;width:22px;height:22px;background:var(--success);border-radius:50%;border:2px solid white;display:flex;align-items:center;justify-content:center;font-size:11px}
+.pro-nm{font-size:22px;font-weight:800;color:white}
+.pro-svc-hdr{font-size:13px;color:rgba(255,255,255,.8);margin-top:3px}
+.pro-rat-hdr{display:flex;align-items:center;gap:8px;margin-top:6px}
+.stars{color:var(--accent);font-size:15px}
+.rat-txt{color:rgba(255,255,255,.9);font-size:13px;font-weight:600}
+.tag-sm{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.tag-green{background:#d1fae5;color:#065f46}
+.metrics{display:flex;gap:16px;flex-wrap:wrap}
+.metric{background:rgba(255,255,255,.1);border-radius:var(--rs);padding:14px 18px;text-align:center;color:white;border:1px solid rgba(255,255,255,.15);min-width:90px}
+.mv{font-size:24px;font-weight:800}
+.mv.green{color:#6ee7b7}.mv.yellow{color:var(--accent)}
+.ml{font-size:11px;color:rgba(255,255,255,.7);margin-top:2px}
+/* LAYOUT */
+.layout{max-width:1300px;margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 360px;gap:22px}
+.card{background:white;border-radius:var(--r);padding:20px;box-shadow:var(--shadow);margin-bottom:20px}
+.card:last-child{margin-bottom:0}
+.ct{font-size:15px;font-weight:700;color:var(--dark);display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ctl{display:flex;align-items:center;gap:8px}
+/* MAP */
+.map-sec{background:white;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:22px}
+.map-hdr{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.map-hdr h3{font-size:15px;font-weight:700;color:var(--dark)}
+.map-tabs{display:flex;gap:7px;padding:12px 18px;border-bottom:1px solid var(--border);overflow-x:auto}
+.mtab{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;border:1.5px solid var(--border);background:white;cursor:pointer;transition:var(--tr);color:var(--text);white-space:nowrap}
+.mtab.active{background:var(--dark);border-color:var(--dark);color:white;font-weight:600}
+.mtab:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+.map-con{height:350px;position:relative;overflow:hidden;background:#bfdbfe}
+.map-svg{width:100%;height:100%;position:absolute;top:0;left:0}
+.city-lbl{position:absolute;background:rgba(10,45,94,.85);color:white;padding:3px 9px;border-radius:10px;font-size:11px;font-weight:600;backdrop-filter:blur(4px);pointer-events:none;z-index:5}
+.dm{position:absolute;cursor:pointer;transition:var(--tr);z-index:10}
+.dm:hover{transform:scale(1.12)}
+.dpin{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#e08a3a);border:3px solid white;box-shadow:0 4px 14px rgba(244,162,97,.5);display:flex;align-items:center;justify-content:center;font-size:20px;position:relative}
+.dpin::after{content:'';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--accent)}
+.dc{position:absolute;top:-6px;right:-6px;width:19px;height:19px;background:var(--primary);border-radius:50%;font-size:9px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;border:2px solid white}
+.dtip{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:6px 11px;border-radius:7px;font-size:11px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--tr)}
+.dtip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid var(--dark)}
+.dm:hover .dtip{opacity:1}
+/* Demand cards */
+.demand-list{display:flex;flex-direction:column;gap:10px}
+.dc-card{border:1.5px solid var(--border);border-radius:var(--rs);padding:14px 14px 14px 18px;transition:var(--tr);position:relative;overflow:hidden}
+.dc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),#e08a3a)}
+.dc-card.medium::before{background:linear-gradient(180deg,var(--warning),#d97706)}
+.dc-card.normal::before{background:linear-gradient(180deg,var(--success),#059669)}
+.dc-card:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.dc-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:7px}
+.dc-svc{font-weight:700;font-size:13px}
+.urgency{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;color:white}
+.urg-urgent{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.urg-medium{background:linear-gradient(135deg,var(--warning),#d97706)}
+.urg-normal{background:linear-gradient(135deg,var(--success),#059669)}
+.dc-client{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-light)}
+.dc-loc{color:var(--primary);font-weight:600;font-size:11px}
+.dc-time{font-size:10px;color:var(--text-light)}
+.dc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.dc-price{font-size:12px;font-weight:700;color:var(--success)}
+.dc-actions{display:flex;gap:7px}
+.btn-acc{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;background:linear-gradient(135deg,var(--success),#059669);color:white;border:none;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-acc:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(16,185,129,.4)}
+.btn-dec{padding:7px 10px;border-radius:7px;font-size:12px;font-weight:600;background:transparent;border:1.5px solid var(--border);color:var(--text-light);cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-dec:hover{border-color:var(--danger);color:var(--danger)}
+/* Chart */
+.chart{display:flex;align-items:flex-end;gap:7px;height:80px;margin:14px 0}
+.bw{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.bar{width:100%;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--primary),var(--secondary));transition:var(--tr)}
+.bar:hover{opacity:.8;transform:scaleY(1.05);transform-origin:bottom}
+.blbl{font-size:10px;color:var(--text-light)}
+.earn-row{display:flex;justify-content:space-between;padding:12px;background:#f0f6ff;border-radius:var(--rs)}
+.ei{text-align:center}
+.ev{font-size:18px;font-weight:800;color:var(--primary)}
+.el{font-size:10px;color:var(--text-light)}
+/* Schedule */
+.sched{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.day{padding:8px 3px;border-radius:8px;text-align:center;cursor:pointer;border:1.5px solid var(--border);transition:var(--tr)}
+.day.av{background:#d1fae5;border-color:#10b981}.day.bz{background:#fee2e2;border-color:#ef4444}
+.day:hover{transform:scale(1.07)}
+.dn{font-size:9px;font-weight:700;color:var(--text-light)}
+.dd{font-size:13px;font-weight:800;color:var(--text);margin:2px 0}
+.ds{font-size:8px;font-weight:600}.day.av .ds{color:#059669}.day.bz .ds{color:#dc2626}
+/* Form */
+.fg{margin-bottom:12px}
+.flbl{font-size:12px;font-weight:600;color:var(--text);margin-bottom:5px;display:block}
+.finput{width:100%;padding:10px 13px;border-radius:var(--rs);border:1.5px solid var(--border);font-family:'Poppins',sans-serif;font-size:13px;color:var(--text);outline:none;transition:var(--tr)}
+.finput:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(10,108,218,.1)}
+.btn-save{width:100%;padding:12px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;border-radius:var(--rs);font-size:14px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-save:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+/* Quick stats */
+.qs-row{display:flex;flex-direction:column;gap:10px}
+.qs{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--rs)}
+.qs-lbl{font-size:12px;font-weight:600}
+.qs-val{font-size:15px;font-weight:800}
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--dark);color:white;padding:12px 18px;border-radius:var(--rs);box-shadow:var(--shadow-lg);font-size:13px;font-weight:500;transform:translateY(80px);opacity:0;transition:var(--tr);max-width:360px}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.metrics{flex-wrap:wrap}}
+@media(max-width:600px){.nav-tabs{display:none}.pro-hdr-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><span id="toast-msg"></span></div>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="data:image/jpeg;base64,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" alt="Bricolates">
+      <div>
+        <div class="nav-logo-t">BRICOLATES</div>
+        <div class="nav-logo-s">Espace Professionnel</div>
+      </div>
+    </a>
+    <div class="nav-tabs">
+      <button class="ntab active">📊 Dashboard</button>
+      <button class="ntab">📋 Demandes</button>
+      <button class="ntab">🗺️ Carte</button>
+      <button class="ntab">💰 Gains</button>
+    </div>
+    <div class="nav-right">
+      <button class="status-tog" id="stog" onclick="toggleStatus()">
+        <div class="sdot" id="sdot"></div>
+        <span class="stxt" id="stxt">Disponible</span>
+      </button>
+      <button class="btn-client" onclick="window.location.href='bricolates_client.html'">👤 Espace Client →</button>
+    </div>
+  </div>
+</nav>
+
+<div class="pro-hdr">
+  <div class="pro-hdr-inner">
+    <div class="pro-profile">
+      <div class="pro-av-big">🧰<div class="pro-verified">✓</div></div>
+      <div>
+        <div class="pro-nm">Karim El Fassi</div>
+        <div class="pro-svc-hdr">⚡ Électricien certifié · 🔧 Multi-services · 📍 Rabat</div>
+        <div class="pro-rat-hdr">
+          <span class="stars">★★★★★</span>
+          <span class="rat-txt">4.9/5.0 · 847 avis</span>
+          <span class="tag-sm tag-green">✓ Pro Vérifié</span>
+        </div>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="mv green">1 240</div><div class="ml">MAD ce mois</div></div>
+      <div class="metric"><div class="mv">18</div><div class="ml">Missions</div></div>
+      <div class="metric"><div class="mv yellow">5</div><div class="ml">En attente</div></div>
+      <div class="metric"><div class="mv">97%</div><div class="ml">Satisfaction</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- LEFT -->
+  <div>
+    <!-- MAP -->
+    <div class="map-sec">
+      <div class="map-hdr">
+        <h3>🗺️ Demandes proches de vous</h3>
+        <span style="font-size:11px;color:var(--text-light)">🟠 Demandes clients</span>
+      </div>
+      <div class="map-tabs">
+        <button class="mtab active" onclick="filterMap('all',this)">🇲🇦 Tout</button>
+        <button class="mtab" onclick="filterMap('kenitra',this)">Kénitra</button>
+        <button class="mtab" onclick="filterMap('casablanca',this)">Casablanca</button>
+        <button class="mtab" onclick="filterMap('marrakech',this)">Marrakech</button>
+        <button class="mtab" onclick="filterMap('rabat',this)">Rabat</button>
+        <button class="mtab" onclick="filterMap('tanger',this)">Tanger</button>
+      </div>
+      <div class="map-con">
+        <svg class="map-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sea2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#bfdbfe"/><stop offset="100%" style="stop-color:#93c5fd"/></linearGradient>
+            <linearGradient id="land2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#dcfce7"/><stop offset="100%" style="stop-color:#bbf7d0"/></linearGradient>
+          </defs>
+          <rect width="800" height="600" fill="url(#sea2)"/>
+          <path d="M 130 75 L 280 60 L 420 55 L 530 65 L 610 105 L 655 175 L 645 280 L 605 355 L 565 430 L 490 505 L 395 558 L 305 568 L 210 542 L 148 485 L 105 405 L 84 305 L 92 200 Z" fill="url(#land2)" stroke="#86efac" stroke-width="2.5"/>
+          <path d="M 195 310 Q 300 260 400 270 Q 480 278 520 295" stroke="#4ade80" stroke-width="2" fill="none" stroke-dasharray="6,5" opacity="0.5"/>
+          <path d="M 140 200 L 230 195 L 340 220 L 420 285 L 380 395 L 300 470" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/>
+          <path d="M 420 285 L 530 258 L 605 195" stroke="rgba(255,255,255,.45)" stroke-width="2" fill="none"/>
+        </svg>
+        <div class="city-lbl" style="top:18%;left:31%">Tanger</div>
+        <div class="city-lbl" style="top:29%;left:27%">Kénitra</div>
+        <div class="city-lbl" style="top:37%;left:23%">Rabat</div>
+        <div class="city-lbl" style="top:54%;left:17%">Casablanca</div>
+        <div class="city-lbl" style="top:64%;left:46%">Marrakech</div>
+        <!-- DEMAND MARKERS (orange) -->
+        <div class="dm" style="top:14%;left:35%" data-city="tanger" onclick="showDemands('tanger')">
+          <div class="dpin">⚡<div class="dc">3</div></div>
+          <div class="dtip">3 demandes — Tanger</div>
+        </div>
+        <div class="dm" style="top:26%;left:28%" data-city="kenitra" onclick="showDemands('kenitra')">
+          <div class="dpin">🔧<div class="dc">5</div></div>
+          <div class="dtip">5 demandes — Kénitra</div>
+        </div>
+        <div class="dm" style="top:34%;left:21%" data-city="rabat" onclick="showDemands('rabat')">
+          <div class="dpin">🏠<div class="dc">7</div></div>
+          <div class="dtip">7 demandes — Rabat</div>
+        </div>
+        <div class="dm" style="top:50%;left:14%" data-city="casablanca" onclick="showDemands('casablanca')">
+          <div class="dpin">⚡<div class="dc">12</div></div>
+          <div class="dtip">12 demandes — Casablanca</div>
+        </div>
+        <div class="dm" style="top:62%;left:43%" data-city="marrakech" onclick="showDemands('marrakech')">
+          <div class="dpin">🎨<div class="dc">4</div></div>
+          <div class="dtip">4 demandes — Marrakech</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEMANDS -->
+    <div class="card">
+      <div class="ct">
+        <div class="ctl">📋 Nouvelles demandes <span style="background:#fef3c7;color:#92400e;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700" id="dem-count">5 nouvelles</span></div>
+        <span style="font-size:12px;color:var(--text-light)">Aujourd'hui</span>
+      </div>
+      <div class="demand-list" id="demList"></div>
+    </div>
+
+    <!-- GAINS -->
+    <div class="card">
+      <div class="ct"><div class="ctl">💰 Mes Gains</div><span style="background:#d1fae5;color:#065f46;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">Ce mois</span></div>
+      <div class="chart" id="chart"></div>
+      <div class="earn-row">
+        <div class="ei"><div class="ev">1 240 MAD</div><div class="el">Ce mois</div></div>
+        <div class="ei"><div class="ev">18</div><div class="el">Missions</div></div>
+        <div class="ei"><div class="ev">0%</div><div class="el">Commission</div></div>
+        <div class="ei"><div class="ev">12 480 MAD</div><div class="el">Annuel</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDEBAR -->
+  <div>
+    <div class="card">
+      <div class="ct"><div class="ctl">📅 Mon Planning</div></div>
+      <div class="sched" id="sched"></div>
+    </div>
+    <div class="card">
+      <div class="ct"><div class="ctl">⚙️ Mon Profil</div></div>
+      <div class="fg"><label class="flbl">Nom complet</label><input class="finput" type="text" value="Karim El Fassi"></div>
+      <div class="fg"><label class="flbl">Téléphone</label><input class="finput" type="tel" value="+212 6XX XXX XXX"></div>
+      <div class="fg"><label class="flbl">Spécialité</label>
+        <select class="finput"><option selected>⚡ Électricité</option><option>🔧 Plomberie</option><option>🎨 Peinture</option><option>❄️ Climatisation</option><option>🧹 Ménage</option></select></div>
+      <div class="fg"><label class="flbl">Ville principale</label>
+        <select class="finput"><option>Kénitra</option><option>Casablanca</option><option>Marrakech</option><option selected>Rabat</option><option>Tanger</option></select></div>
+      <div class="fg"><label class="flbl">Rayon d'intervention</label>
+        <select class="finput"><option>5 km</option><option selected>10 km</option><option>20 km</option><option>Ville entière</option></select></div>
+      <button class="btn-save" onclick="showToast('💾 Profil sauvegardé !')">💾 Sauvegarder</button>
+    </div>
+    <div class="card">
+      <div class="ct"><div class="ctl">📊 Statistiques</div></div>
+      <div class="qs-row">
+        <div class="qs" style="background:#f0f6ff"><span class="qs-lbl">⭐ Note moyenne</span><span class="qs-val" style="color:var(--accent)">4.9/5.0</span></div>
+        <div class="qs" style="background:#f0fdf4"><span class="qs-lbl">✅ Missions réussies</span><span class="qs-val" style="color:var(--success)">142</span></div>
+        <div class="qs" style="background:#fff7ed"><span class="qs-lbl">📅 Membre depuis</span><span class="qs-val" style="color:var(--accent)">Jan 2024</span></div>
+        <div class="qs" style="background:#f0f6ff"><span class="qs-lbl">⚡ Taux réponse</span><span class="qs-val" style="color:var(--primary)">98%</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEMANDS = [{"id": 1, "service": "Panne électrique urgente", "client": "Mme. Fatima Ouali", "city": "kenitra", "cityLabel": "Kénitra", "time": "Il y a 5 min", "urgency": "urgent", "price": "150-200 MAD", "emoji": "⚡", "phone": "06XX XXX 001"}, {"id": 2, "service": "Fuite d'eau cuisine", "client": "M. Hassan Benkirane", "city": "rabat", "cityLabel": "Rabat", "time": "Il y a 12 min", "urgency": "medium", "price": "100-180 MAD", "emoji": "🔧", "phone": "06XX XXX 002"}, {"id": 3, "service": "Installation prise électrique", "client": "Mme. Sofia Kettani", "city": "casablanca", "cityLabel": "Casablanca", "time": "Il y a 20 min", "urgency": "normal", "price": "80-120 MAD", "emoji": "⚡", "phone": "06XX XXX 003"}, {"id": 4, "service": "Climatisation — maintenance", "client": "M. Amine Rharib", "city": "tanger", "cityLabel": "Tanger", "time": "Il y a 35 min", "urgency": "normal", "price": "200-300 MAD", "emoji": "❄️", "phone": "06XX XXX 004"}, {"id": 5, "service": "Câblage électrique complet", "client": "M. Mehdi Zouiten", "city": "marrakech", "cityLabel": "Marrakech", "time": "Il y a 1h", "urgency": "medium", "price": "300-500 MAD", "emoji": "⚡", "phone": "06XX XXX 005"}];
+let isAvail=true;
+
+function renderDemands(city){
+  const list=document.getElementById('demList');
+  const filtered=city?DEMANDS.filter(d=>d.city===city):DEMANDS;
+  document.getElementById('dem-count').textContent=filtered.length+' nouvelles';
+  if(!filtered.length){list.innerHTML='<div style="text-align:center;padding:20px;color:var(--text-light);font-size:13px">Aucune demande dans cette ville</div>';return;}
+  list.innerHTML=filtered.map(d=>`
+    <div class="dc-card ${d.urgency}" id="d${d.id}">
+      <div class="dc-top">
+        <div class="dc-svc">${d.emoji} ${d.service}</div>
+        <span class="urgency urg-${d.urgency}">${d.urgency==='urgent'?'🔴 Urgent':d.urgency==='medium'?'🟡 Modéré':'🟢 Normal'}</span>
+      </div>
+      <div class="dc-client"><span>👤 ${d.client}</span><span class="dc-loc">📍 ${d.cityLabel}</span></div>
+      <div class="dc-footer">
+        <div><div class="dc-time">⏰ ${d.time}</div><div class="dc-price">💰 ${d.price}</div></div>
+        <div class="dc-actions">
+          <button class="btn-acc" onclick="accept(${d.id})">✅ Accepter</button>
+          <button class="btn-dec" onclick="decline(${d.id})">✕</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function accept(id){
+  const d=DEMANDS.find(x=>x.id===id);
+  document.getElementById('d'+id).style.opacity='.3';
+  document.getElementById('d'+id).style.pointerEvents='none';
+  showToast('✅ Mission acceptée ! '+d.client+' notifié — 📍 '+d.cityLabel);
+}
+function decline(id){document.getElementById('d'+id).style.display='none';showToast('❌ Demande refusée');}
+
+function filterMap(city,btn){
+  document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  document.querySelectorAll('.dm').forEach(m=>{m.style.display=(city==='all'||m.dataset.city===city)?'block':'none';});
+  renderDemands(city==='all'?null:city);
+}
+
+function showDemands(city){
+  document.querySelectorAll('.mtab').forEach(b=>{if(b.textContent.toLowerCase().includes(city==='all'?'tout':city))b.classList.add('active');else b.classList.remove('active');});
+  renderDemands(city);
+  showToast('📍 Demandes à '+city.charAt(0).toUpperCase()+city.slice(1));
+}
+
+function renderChart(){
+  const data=[850,1100,920,1340,780,1200,1240];
+  const labels=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const max=Math.max(...data);
+  document.getElementById('chart').innerHTML=data.map((v,i)=>`
+    <div class="bw"><div class="bar" style="height:${(v/max*72)}px" title="${v} MAD"></div><div class="blbl">${labels[i]}</div></div>`).join('');
+}
+
+function renderSched(){
+  const days=[['L','24'],['M','25'],['M','26'],['J','27'],['V','28'],['S','29'],['D','30']];
+  const status=['av','av','bz','av','av','bz','av'];
+  const lbl=['Libre','Libre','Occupé','Libre','Libre','Occupé','Libre'];
+  document.getElementById('sched').innerHTML=days.map(([d,n],i)=>`
+    <div class="day ${status[i]}" onclick="toggleDay(this)">
+      <div class="dn">${d}</div><div class="dd">${n}</div><div class="ds">${lbl[i]}</div>
+    </div>`).join('');
+}
+
+function toggleDay(el){
+  if(el.classList.contains('av')){el.classList.replace('av','bz');el.querySelector('.ds').textContent='Occupé';}
+  else{el.classList.replace('bz','av');el.querySelector('.ds').textContent='Libre';}
+}
+
+function toggleStatus(){
+  isAvail=!isAvail;
+  document.getElementById('sdot').className='sdot'+(isAvail?'':' off');
+  document.getElementById('stxt').textContent=isAvail?'Disponible':'Indisponible';
+  showToast(isAvail?'🟢 Vous êtes disponible':'🔴 Vous êtes indisponible');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+renderDemands();renderChart();renderSched();
+</script>
+</body>
+</html>

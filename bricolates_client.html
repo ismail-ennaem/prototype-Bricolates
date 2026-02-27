@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRICOLATES - Espace Client</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#0a6cda;--secondary:#00c4f9;--accent:#F4A261;--dark:#0a2d5e;--success:#10b981;--text:#1a2744;--text-light:#64748b;--bg:#f0f6ff;--white:#fff;--border:#d1e3fa;--shadow:0 4px 24px rgba(10,108,218,.12);--shadow-lg:0 12px 40px rgba(10,108,218,.2);--r:16px;--rs:10px;--tr:all .3s cubic-bezier(.4,0,.2,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);box-shadow:0 2px 16px rgba(10,108,218,.08)}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:38px;height:38px;border-radius:8px;object-fit:contain}
+.nav-logo span{font-weight:800;font-size:20px;color:var(--primary)}
+.nbadge{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;border:2px solid transparent;transition:var(--tr);text-decoration:none;font-family:'Poppins',sans-serif}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-outline{background:transparent;border-color:var(--primary);color:var(--primary)}
+.btn-outline:hover{background:var(--primary);color:white}
+.btn-pro{background:linear-gradient(135deg,var(--accent),#e08a3a);color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-pro:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(244,162,97,.4)}
+/* HERO */
+.hero{margin-top:68px;padding:52px 24px 40px;background:linear-gradient(135deg,#0a2d5e 0%,#0a6cda 55%,#00c4f9 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,.04);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:350px;height:350px;border-radius:50%;background:rgba(0,196,249,.08);pointer-events:none}
+.hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:32px}
+.hero-title{font-size:40px;font-weight:900;color:white;line-height:1.2}
+.hero-title span{color:var(--accent)}
+.hero-sub{color:rgba(255,255,255,.8);font-size:15px;margin-top:8px}
+.avail-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.15);border:1px solid #10b981;color:#6ee7b7;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600}
+.pulse{width:9px;height:9px;border-radius:50%;background:#10b981;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.search-bar{background:white;border-radius:var(--r);padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 32px rgba(0,0,0,.2);max-width:740px}
+.search-input{flex:1;border:none;outline:none;padding:12px 16px;font-size:15px;font-family:'Poppins',sans-serif;color:var(--text)}
+.search-select{border:none;outline:none;padding:11px 14px;font-size:13px;font-family:'Poppins',sans-serif;color:var(--text);background:#f0f6ff;border-radius:10px;cursor:pointer;font-weight:500}
+.search-btn{background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:var(--tr);font-family:'Poppins',sans-serif}
+.search-btn:hover{transform:scale(1.02);box-shadow:var(--shadow)}
+.stats-row{display:flex;gap:28px;margin-top:26px;flex-wrap:wrap}
+.stat{color:white}
+.stat-num{font-size:26px;font-weight:800}
+.stat-lbl{font-size:12px;color:rgba(255,255,255,.7)}
+/* MAIN LAYOUT */
+.main{max-width:1200px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:1fr 390px;gap:24px}
+/* MAP */
+.map-section{background:white;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.map-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.map-header h3{font-size:16px;font-weight:700;color:var(--dark)}
+.city-filters{display:flex;gap:8px;padding:14px 20px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.city-btn{padding:6px 14px;border-radius:20px;font-size:13px;font-weight:500;border:1.5px solid var(--border);background:white;cursor:pointer;transition:var(--tr);color:var(--text)}
+.city-btn.active{background:var(--primary);border-color:var(--primary);color:white;font-weight:600}
+.city-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
+.map-container{height:420px;position:relative;overflow:hidden;background:#bfdbfe}
+.map-bg{width:100%;height:100%;position:absolute;top:0;left:0}
+.city-lbl{position:absolute;background:rgba(10,45,94,.85);color:white;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600;backdrop-filter:blur(4px);pointer-events:none;z-index:5}
+.pro-marker{position:absolute;cursor:pointer;transition:var(--tr);z-index:10}
+.pro-marker:hover{transform:scale(1.12)}
+.marker-pin{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));border:3px solid white;box-shadow:0 4px 16px rgba(10,108,218,.4);display:flex;align-items:center;justify-content:center;font-size:22px;position:relative}
+.marker-pin::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid var(--primary)}
+.m-count{position:absolute;top:-6px;right:-6px;width:20px;height:20px;background:var(--accent);border-radius:50%;font-size:10px;font-weight:800;color:white;display:flex;align-items:center;justify-content:center;border:2px solid white}
+.m-tip{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:var(--tr)}
+.m-tip::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border-left:6px solid transparent;border-right:6px solid transparent;border-top:6px solid var(--dark)}
+.pro-marker:hover .m-tip{opacity:1}
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:20px}
+.card{background:white;border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.card-title{font-size:15px;font-weight:700;margin-bottom:14px;color:var(--dark);display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* Pro cards */
+.pro-list{display:flex;flex-direction:column;gap:10px;max-height:400px;overflow-y:auto}
+.pro-list::-webkit-scrollbar{width:3px}
+.pro-list::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.pro-card{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid var(--border);border-radius:var(--rs);cursor:pointer;transition:var(--tr)}
+.pro-card:hover{border-color:var(--primary);box-shadow:var(--shadow);transform:translateX(3px)}
+.pro-av{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:2px solid white;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.pro-info{flex:1;min-width:0}
+.pro-name{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-svc{font-size:12px;color:var(--text-light)}
+.pro-spec{font-size:11px;color:var(--text-light);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pro-meta{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.pro-rat{font-size:12px;color:var(--accent);font-weight:700}
+.pro-city-tag{font-size:10px;color:var(--text-light);background:#f0f6ff;padding:2px 7px;border-radius:10px}
+.pro-dist{font-size:11px;color:var(--primary);font-weight:600}
+.pro-price{font-size:11px;color:var(--success);font-weight:600}
+.pro-badge{padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;flex-shrink:0;color:white}
+.badge-dispo{background:linear-gradient(135deg,var(--success),#059669)}
+.badge-occ{background:linear-gradient(135deg,#94a3b8,#64748b)}
+/* Categories */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cat-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:13px 8px;border-radius:var(--rs);border:2px solid var(--border);background:white;cursor:pointer;transition:var(--tr);font-family:'Poppins',sans-serif}
+.cat-btn:hover,.cat-btn.active{border-color:var(--primary);background:linear-gradient(135deg,rgba(10,108,218,.08),rgba(0,196,249,.08));transform:translateY(-2px)}
+.cat-ic{font-size:22px}
+.cat-nm{font-size:11px;font-weight:600;color:var(--text)}
+.cat-cnt{font-size:10px;color:var(--primary);font-weight:500}
+/* Booking */
+.booking-panel{background:linear-gradient(135deg,var(--dark),var(--primary));border-radius:var(--r);padding:20px;color:white}
+.booking-panel h4{font-size:15px;font-weight:700;margin-bottom:14px}
+.bk-form{display:flex;flex-direction:column;gap:10px}
+.bk-input{width:100%;padding:11px 13px;border-radius:var(--rs);border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:white;font-family:'Poppins',sans-serif;font-size:13px;outline:none;transition:var(--tr)}
+.bk-input::placeholder{color:rgba(255,255,255,.6)}
+.bk-input:focus{border-color:white;background:rgba(255,255,255,.2)}
+.bk-input option{color:var(--text);background:white}
+.btn-book{background:white;color:var(--primary);border:none;padding:13px;border-radius:var(--rs);font-size:14px;font-weight:700;cursor:pointer;transition:var(--tr);font-family:'Poppins',sans-serif;width:100%}
+.btn-book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:var(--tr);backdrop-filter:blur(4px)}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:white;border-radius:var(--r);padding:28px;max-width:420px;width:90%;transform:scale(.9);transition:var(--tr);box-shadow:var(--shadow-lg)}
+.modal-overlay.open .modal{transform:scale(1)}
+.modal-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:20px}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-light);line-height:1}
+.modal-pro-top{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding:16px;background:#f0f6ff;border-radius:var(--rs)}
+.modal-av{width:68px;height:68px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0;border:3px solid white;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+.modal-pro-name{font-size:18px;font-weight:800}
+.modal-pro-svc{font-size:13px;color:var(--text-light);margin-top:2px}
+.modal-stars{color:var(--accent);font-size:16px;margin-top:4px}
+.modal-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.mi{background:#f8fafc;padding:12px;border-radius:var(--rs);text-align:center}
+.mi-val{font-size:18px;font-weight:800;color:var(--primary)}
+.mi-lbl{font-size:11px;color:var(--text-light)}
+.btn-contact{width:100%;padding:13px;background:linear-gradient(135deg,var(--primary),var(--secondary));color:white;border:none;border-radius:var(--rs);font-size:15px;font-weight:700;cursor:pointer;font-family:'Poppins',sans-serif;transition:var(--tr)}
+.btn-contact:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+/* Toast */
+.toast{position:fixed;bottom:24px;right:24px;z-index:9999;background:var(--dark);color:white;padding:13px 20px;border-radius:var(--rs);box-shadow:var(--shadow-lg);font-size:14px;font-weight:500;transform:translateY(80px);opacity:0;transition:var(--tr);display:flex;align-items:center;gap:10px;max-width:360px}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:900px){.main{grid-template-columns:1fr}.hero-title{font-size:28px}}
+@media(max-width:600px){.search-bar{flex-wrap:wrap}.search-select{width:100%}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"><span id="toast-msg"></span></div>
+
+<!-- MODAL PRO DETAIL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 style="font-size:17px;font-weight:800;color:var(--dark)">Profil du professionnel</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-pro-top">
+      <div class="modal-av" id="modal-av"></div>
+      <div>
+        <div class="modal-pro-name" id="modal-name"></div>
+        <div class="modal-pro-svc" id="modal-svc"></div>
+        <div class="modal-stars" id="modal-stars"></div>
+      </div>
+    </div>
+    <div class="modal-info-grid">
+      <div class="mi"><div class="mi-val" id="modal-rating"></div><div class="mi-lbl">Note</div></div>
+      <div class="mi"><div class="mi-val" id="modal-reviews"></div><div class="mi-lbl">Avis</div></div>
+      <div class="mi"><div class="mi-val" id="modal-city"></div><div class="mi-lbl">Ville</div></div>
+      <div class="mi"><div class="mi-val" id="modal-price"></div><div class="mi-lbl">Tarif</div></div>
+    </div>
+    <div style="background:#f0f6ff;padding:12px;border-radius:var(--rs);margin-bottom:16px;font-size:13px;color:var(--text-light)">
+      🔧 <b>Spécialité :</b> <span id="modal-spec"></span>
+    </div>
+    <button class="btn-contact" onclick="contactPro()">📞 Contacter & Réserver</button>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="data:image/jpeg;base64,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" alt="Bricolates">
+      <span>BRICOLATES</span>
+    </a>
+    <span class="nbadge">👤 Espace Client</span>
+    <div class="nav-actions">
+      <button class="btn-pro" onclick="window.location.href='bricolates_pro.html'">🔧 Espace Pro →</button>
+      <button class="btn btn-outline">Connexion</button>
+      <button class="btn btn-primary">S'inscrire</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">Trouvez le bon <span>professionnel</span><br>près de chez vous 📍</h1>
+        <p class="hero-sub">1 000+ artisans vérifiés — Kénitra · Casablanca · Marrakech · Rabat · Tanger</p>
+      </div>
+      <div class="avail-badge"><div class="pulse"></div><span>47 pros disponibles maintenant</span></div>
+    </div>
+    <div class="search-bar">
+      <span style="font-size:20px;padding:0 6px">🔍</span>
+      <input class="search-input" type="text" placeholder="Plomberie, électricité, ménage..." id="searchInput">
+      <select class="search-select" id="cityFilter" onchange="filterCity(this.value)">
+        <option value="all">📍 Toutes les villes</option>
+        <option value="kenitra">Kénitra</option>
+        <option value="casablanca">Casablanca</option>
+        <option value="marrakech">Marrakech</option>
+        <option value="rabat">Rabat</option>
+        <option value="tanger">Tanger</option>
+      </select>
+      <button class="search-btn" onclick="searchPros()">🔍 Chercher</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">15K+</div><div class="stat-lbl">Utilisateurs</div></div>
+      <div class="stat"><div class="stat-num">1000+</div><div class="stat-lbl">Pros vérifiés</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-lbl">Satisfaction</div></div>
+      <div class="stat"><div class="stat-num">&lt;10min</div><div class="stat-lbl">Réponse</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="main">
+  <!-- MAP -->
+  <div class="map-section">
+    <div class="map-header">
+      <h3>📍 Carte des professionnels</h3>
+      <span style="font-size:12px;color:var(--text-light)" id="map-title">Toutes les villes — 12 pros affichés</span>
+    </div>
+    <div class="city-filters">
+      <button class="city-btn active" onclick="filterCity('all',this)">🇲🇦 Tout le Maroc</button>
+      <button class="city-btn" onclick="filterCity('kenitra',this)">Kénitra</button>
+      <button class="city-btn" onclick="filterCity('casablanca',this)">Casablanca</button>
+      <button class="city-btn" onclick="filterCity('marrakech',this)">Marrakech</button>
+      <button class="city-btn" onclick="filterCity('rabat',this)">Rabat</button>
+      <button class="city-btn" onclick="filterCity('tanger',this)">Tanger</button>
+    </div>
+    <div class="map-container" id="mapContainer">
+      <svg class="map-bg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#bfdbfe"/><stop offset="100%" style="stop-color:#93c5fd"/></linearGradient>
+          <linearGradient id="land" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#dcfce7"/><stop offset="100%" style="stop-color:#bbf7d0"/></linearGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>
+        </defs>
+        <rect width="800" height="600" fill="url(#sea)"/>
+        <path d="M 130 75 L 280 60 L 420 55 L 530 65 L 610 105 L 655 175 L 645 280 L 605 355 L 565 430 L 490 505 L 395 558 L 305 568 L 210 542 L 148 485 L 105 405 L 84 305 L 92 200 Z" fill="url(#land)" stroke="#86efac" stroke-width="2.5"/>
+        <path d="M 195 310 Q 300 260 400 270 Q 480 278 520 295" stroke="#4ade80" stroke-width="2" fill="none" stroke-dasharray="6,5" opacity="0.5"/>
+        <path d="M 140 200 L 230 195 L 340 220 L 420 285 L 380 395 L 300 470" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" fill="none"/>
+        <path d="M 420 285 L 530 258 L 605 195" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" fill="none"/>
+        <text x="680" y="590" font-size="11" fill="rgba(255,255,255,0.6)" font-family="Poppins,sans-serif">Méditerranée</text>
+        <text x="30" y="400" font-size="11" fill="rgba(255,255,255,0.6)" font-family="Poppins,sans-serif" transform="rotate(-90,30,400)">Atlantique</text>
+      </svg>
+      <!-- City labels -->
+      <div class="city-lbl" style="top:18%;left:31%">Tanger</div>
+      <div class="city-lbl" style="top:29%;left:27%">Kénitra</div>
+      <div class="city-lbl" style="top:37%;left:23%">Rabat</div>
+      <div class="city-lbl" style="top:54%;left:17%">Casablanca</div>
+      <div class="city-lbl" style="top:64%;left:46%">Marrakech</div>
+      <!-- Markers -->
+      <div class="pro-marker" style="top:15%;left:36%" data-city="tanger" onclick="filterCity('tanger')">
+        <div class="marker-pin">👨🏽‍🔧<div class="m-count">2</div></div>
+        <div class="m-tip">2 pros — Tanger</div>
+      </div>
+      <div class="pro-marker" style="top:27%;left:29%" data-city="kenitra" onclick="filterCity('kenitra')">
+        <div class="marker-pin">⚡<div class="m-count">2</div></div>
+        <div class="m-tip">2 pros — Kénitra</div>
+      </div>
+      <div class="pro-marker" style="top:35%;left:22%" data-city="rabat" onclick="filterCity('rabat')">
+        <div class="marker-pin">🏠<div class="m-count">2</div></div>
+        <div class="m-tip">2 pros — Rabat</div>
+      </div>
+      <div class="pro-marker" style="top:51%;left:15%" data-city="casablanca" onclick="filterCity('casablanca')">
+        <div class="marker-pin">👨🏾‍🔧<div class="m-count">3</div></div>
+        <div class="m-tip">3 pros — Casablanca</div>
+      </div>
+      <div class="pro-marker" style="top:62%;left:44%" data-city="marrakech" onclick="filterCity('marrakech')">
+        <div class="marker-pin">🎨<div class="m-count">3</div></div>
+        <div class="m-tip">3 pros — Marrakech</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="card">
+      <div class="card-title">🛠️ Catégories <span style="font-size:12px;color:var(--text-light);font-weight:500">Choisir</span></div>
+      <div class="cats">
+        <button class="cat-btn active" onclick="filterCat(this,'plombier')"><span class="cat-ic">🔧</span><span class="cat-nm">Plomberie</span><span class="cat-cnt">120+ pros</span></button>
+        <button class="cat-btn" onclick="filterCat(this,'électricien')"><span class="cat-ic">⚡</span><span class="cat-nm">Électricité</span><span class="cat-cnt">95+ pros</span></button>
+        <button class="cat-btn" onclick="filterCat(this,'ménage')"><span class="cat-ic">🧹</span><span class="cat-nm">Ménage</span><span class="cat-cnt">150+ pros</span></button>
+        <button class="cat-btn" onclick="filterCat(this,'peinture')"><span class="cat-ic">🎨</span><span class="cat-nm">Peinture</span><span class="cat-cnt">80+ pros</span></button>
+        <button class="cat-btn" onclick="filterCat(this,'climatisation')"><span class="cat-ic">❄️</span><span class="cat-nm">Climatisation</span><span class="cat-cnt">45+ pros</span></button>
+        <button class="cat-btn" onclick="filterCat(this,'bricolage')"><span class="cat-ic">🔨</span><span class="cat-nm">Bricolage</span><span class="cat-cnt">60+ pros</span></button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">👷 Professionnels <span id="pro-count" style="font-size:12px;color:var(--primary);font-weight:600">12 trouvés</span></div>
+      <div class="pro-list" id="proList"></div>
+    </div>
+    <div class="booking-panel">
+      <h4>📅 Réserver un professionnel</h4>
+      <div class="bk-form">
+        <input class="bk-input" type="text" placeholder="Votre nom complet" id="bkName">
+        <input class="bk-input" type="tel" placeholder="📱 Votre téléphone">
+        <select class="bk-input" id="bkCity"><option value="">📍 Votre ville</option><option>Kénitra</option><option>Casablanca</option><option>Marrakech</option><option>Rabat</option><option>Tanger</option></select>
+        <select class="bk-input" id="bkService"><option value="">🛠️ Type de service</option><option>Plomberie</option><option>Électricité</option><option>Peinture</option><option>Ménage</option><option>Climatisation</option><option>Bricolage</option></select>
+        <input class="bk-input" type="datetime-local">
+        <button class="btn-book" onclick="bookPro()">⚡ Confirmer la réservation</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PROS = [{"name": "Yassine Benhaddou", "service": "Plombier", "city": "tanger", "cityLabel": "Tanger", "rating": "4.9", "reviews": "124", "dist": "2.1 km", "price": "80-150 MAD", "available": true, "emoji": "👨🏽‍🔧", "bg1": "#0a6cda", "bg2": "#00c4f9", "specialty": "Fuite, débouchage, installation"}, {"name": "Hassan El Mansouri", "service": "Électricien", "city": "tanger", "cityLabel": "Tanger", "rating": "4.8", "reviews": "89", "dist": "3.5 km", "price": "100-200 MAD", "available": false, "emoji": "👨🏾‍🔧", "bg1": "#F4A261", "bg2": "#e08a3a", "specialty": "Câblage, dépannage, norme"}, {"name": "Ahmed Kadiri", "service": "Électricien", "city": "kenitra", "cityLabel": "Kénitra", "rating": "4.9", "reviews": "211", "dist": "1.8 km", "price": "100-180 MAD", "available": true, "emoji": "👨🏻‍🔧", "bg1": "#10b981", "bg2": "#059669", "specialty": "Installation, tableau élec"}, {"name": "Fatima Zahra Idrissi", "service": "Ménage", "city": "kenitra", "cityLabel": "Kénitra", "rating": "5.0", "reviews": "347", "dist": "0.9 km", "price": "60-100 MAD", "available": true, "emoji": "👩🏽‍💼", "bg1": "#8b5cf6", "bg2": "#6d28d9", "specialty": "Maison, bureau, après travaux"}, {"name": "Omar Rachidi", "service": "Multi-services", "city": "rabat", "cityLabel": "Rabat", "rating": "4.7", "reviews": "156", "dist": "4.2 km", "price": "100-250 MAD", "available": true, "emoji": "👨🏽‍🏭", "bg1": "#0a2d5e", "bg2": "#0a6cda", "specialty": "Plomberie, élec, bricolage"}, {"name": "Nadia Alaoui", "service": "Peinture", "city": "rabat", "cityLabel": "Rabat", "rating": "4.8", "reviews": "98", "dist": "2.7 km", "price": "150-300 MAD", "available": true, "emoji": "👩🏻‍🎨", "bg1": "#ec4899", "bg2": "#be185d", "specialty": "Intérieur, déco, enduit"}, {"name": "Rachid Moussaoui", "service": "Plombier", "city": "casablanca", "cityLabel": "Casablanca", "rating": "4.9", "reviews": "432", "dist": "1.2 km", "price": "80-160 MAD", "available": true, "emoji": "👨🏾‍🔧", "bg1": "#0a6cda", "bg2": "#00c4f9", "specialty": "Urgence 24h, installation"}, {"name": "Sofia Bennani", "service": "Ménage", "city": "casablanca", "cityLabel": "Casablanca", "rating": "5.0", "reviews": "521", "dist": "0.5 km", "price": "60-90 MAD", "available": true, "emoji": "👩🏽‍💼", "bg1": "#10b981", "bg2": "#34d399", "specialty": "Maison, vitres, tapis"}, {"name": "Mehdi Tahiri", "service": "Climatisation", "city": "casablanca", "cityLabel": "Casablanca", "rating": "4.6", "reviews": "73", "dist": "3.1 km", "price": "200-400 MAD", "available": false, "emoji": "👨🏻‍🔧", "bg1": "#3b82f6", "bg2": "#1d4ed8", "specialty": "Installation, entretien, froid"}, {"name": "Khalid Amrani", "service": "Peintre", "city": "marrakech", "cityLabel": "Marrakech", "rating": "4.9", "reviews": "187", "dist": "2.4 km", "price": "150-350 MAD", "available": true, "emoji": "👨🏽‍🎨", "bg1": "#f59e0b", "bg2": "#d97706", "specialty": "Tadelakt, zellige, déco"}, {"name": "Samira Berrada", "service": "Ménage", "city": "marrakech", "cityLabel": "Marrakech", "rating": "4.8", "reviews": "264", "dist": "1.6 km", "price": "70-110 MAD", "available": true, "emoji": "👩🏾‍💼", "bg1": "#8b5cf6", "bg2": "#7c3aed", "specialty": "Riad, villa, résidence"}, {"name": "Amine Cherkaoui", "service": "Bricolage", "city": "marrakech", "cityLabel": "Marrakech", "rating": "4.7", "reviews": "112", "dist": "3.8 km", "price": "100-200 MAD", "available": true, "emoji": "👨🏻‍🏭", "bg1": "#64748b", "bg2": "#475569", "specialty": "Montage, réparation, pose"}];
+let curCity='all', curCat='';
+
+function renderPros(city,cat){
+  const list=document.getElementById('proList');
+  let filtered=PROS.filter(p=>city==='all'||p.city===city);
+  if(cat) filtered=filtered.filter(p=>p.service.toLowerCase().includes(cat));
+  document.getElementById('pro-count').textContent=filtered.length+' trouvés';
+  if(!filtered.length){list.innerHTML='<div style="text-align:center;padding:24px;color:var(--text-light);font-size:13px">Aucun pro trouvé dans cette ville</div>';return;}
+  list.innerHTML=filtered.map((p,i)=>`
+    <div class="pro-card" onclick="openModal(${i})">
+      <div class="pro-av" style="background:linear-gradient(135deg,${p.bg1},${p.bg2})">${p.emoji}</div>
+      <div class="pro-info">
+        <div class="pro-name">${p.name}</div>
+        <div class="pro-svc">${p.service}</div>
+        <div class="pro-spec">${p.specialty}</div>
+        <div class="pro-meta">
+          <span class="pro-rat">★ ${p.rating} (${p.reviews})</span>
+          <span class="pro-city-tag">${p.cityLabel}</span>
+          <span class="pro-dist">📍${p.dist}</span>
+          <span class="pro-price">💰${p.price}</span>
+        </div>
+      </div>
+      <span class="pro-badge ${p.available?'badge-dispo':'badge-occ'}">${p.available?'Dispo':'Occupé'}</span>
+    </div>`).join('');
+  // store filtered for modal
+  window._filtered=filtered;
+}
+
+function openModal(i){
+  const p=window._filtered?window._filtered[i]:PROS[i];
+  document.getElementById('modal-av').style.cssText=`background:linear-gradient(135deg,${p.bg1},${p.bg2});`;
+  document.getElementById('modal-av').textContent=p.emoji;
+  document.getElementById('modal-name').textContent=p.name;
+  document.getElementById('modal-svc').textContent=p.service;
+  document.getElementById('modal-stars').textContent='★'.repeat(Math.floor(p.rating))+'☆'.repeat(5-Math.floor(p.rating))+' '+p.rating;
+  document.getElementById('modal-rating').textContent=p.rating+'★';
+  document.getElementById('modal-reviews').textContent=p.reviews;
+  document.getElementById('modal-city').textContent=p.cityLabel;
+  document.getElementById('modal-price').textContent=p.price;
+  document.getElementById('modal-spec').textContent=p.specialty;
+  window._selectedPro=p;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function contactPro(){
+  const p=window._selectedPro;
+  closeModal();
+  showToast('✅ Demande envoyée à '+p.name+' ! Il vous contactera sous 10min.');
+}
+
+function filterCity(city,btn){
+  curCity=city;
+  if(btn){document.querySelectorAll('.city-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  else{document.querySelectorAll('.city-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.city-btn').forEach(b=>{if(b.textContent.toLowerCase().includes(city==='all'?'maroc':city))b.classList.add('active');}); }
+  document.getElementById('cityFilter').value=city;
+  document.querySelectorAll('.pro-marker').forEach(m=>{m.style.display=(city==='all'||m.dataset.city===city)?'block':'none';} );
+  const names={all:'Toutes les villes',kenitra:'Kénitra',casablanca:'Casablanca',marrakech:'Marrakech',rabat:'Rabat',tanger:'Tanger'};
+  const cnt=PROS.filter(p=>city==='all'||p.city===city).length;
+  document.getElementById('map-title').textContent=(names[city]||city)+' — '+cnt+' pros affichés';
+  renderPros(city,curCat);
+}
+
+function filterCat(btn,cat){
+  document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  curCat=cat;
+  renderPros(curCity,cat);
+}
+
+function searchPros(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const city=document.getElementById('cityFilter').value;
+  curCity=city; curCat=q;
+  renderPros(city,q);
+  if(q)showToast('🔍 Résultats pour "'+q+'"');
+}
+
+function bookPro(){
+  const city=document.getElementById('bkCity').value;
+  const svc=document.getElementById('bkService').value;
+  if(!city||!svc){showToast('⚠️ Veuillez choisir une ville et un service');return;}
+  showToast('✅ Réservation confirmée ! Un pro '+svc+' à '+city+' vous contactera bientôt.');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+renderPros('all','');
+</script>
+</body>
+</html>
